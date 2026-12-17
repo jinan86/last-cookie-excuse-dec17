@@ -15,8 +15,8 @@ def validate(entry: str) -> None:
         raise ValueError("entry must be 1-120 characters")
     if not entry.strip():
         raise ValueError("entry must not be only whitespace")
-    if "\n" in entry or "\r" in entry:
-        raise ValueError("entry must be a single line")
+    if "\n" in entry or "\r" in entry or "\t" in entry:
+        raise ValueError("entry must be a single line without tabs")
     if entry != entry.strip():
         raise ValueError("entry must not have surrounding whitespace")
 
